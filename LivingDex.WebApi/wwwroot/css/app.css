@@ -1531,9 +1531,6 @@ button.b2-fbadge:active{transform:translateY(.12em)}
 .mobonly,.mob-sheetwrap{display:none}
 @media (max-width:700px){
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  /* home-screen app (status bar over the page): iOS sizes a page that doesn't scroll without the status bar,
-     which lifts the fixed tab bar; making the page at least that much taller keeps the bar on the bottom edge */
-  html{min-height:calc(100% + env(safe-area-inset-top))}
   /* no double-tap zoom (pinch zoom still works) */
   html{touch-action:manipulation}
   body{padding:max(10px,env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
@@ -1805,7 +1802,7 @@ button.b2-fbadge:active{transform:translateY(.12em)}
   /* ---------- DAILY RED: the page fits the phone; the battle keeps the tab bar, without the page header ---------- */
   #drView .dly-page{border-radius:14px}
   body.dly-fight .top{display:none!important}
-  body.dly-fight #drView{margin-top:calc(env(safe-area-inset-top) - 10px)}
+  body.dly-fight #drView{margin-top:0}
   body.dly-fight .dly-bwin{box-shadow:0 0 0 1.5px hsl(calc(var(--h) + 5) calc(41% * var(--sat)) 34%)}
   /* ---------- installed as an app: launch screen, status-bar strip, install hint ---------- */
   .boot{position:fixed;inset:0;z-index:90;min-height:0;gap:14px;justify-content:center;background:
@@ -1862,4 +1859,21 @@ button.b2-fbadge:active{transform:translateY(.12em)}
   .dexb-ok{position:relative;margin-top:6px;border:0;font-family:var(--gb);font-size:.62rem;letter-spacing:.14em;color:#fff;padding:13px 30px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%);background:linear-gradient(#e64a4e,#b81f24)}
   @keyframes dexbpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
   @keyframes dexbfade{from{opacity:0}}
+}
+
+/* ---------- Phone edges: the same in all the apps ----------
+   --edge-top: where the first row starts, 8px under the clock and the Dynamic Island.
+   --edge-bottom: what stays under the tab bar, 12px, or just over the home indicator (20px on an iPhone).
+   --tab-row: the height of the tab bar, without what is under it. */
+:root { --edge-top: calc(env(safe-area-inset-top, 0px) + 8px); --edge-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) - 14px)); --tab-row: 66px; }
+/* iOS 26 gives an installed app a screen without the status bar's height while the page is shorter than the screen, and
+   everything fixed to the bottom sits that much too high (WebKit 301108): the page is always as tall as the screen. */
+@media (display-mode: standalone) { html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); } }
+@media (max-width:700px){
+  body{padding-top:var(--edge-top);padding-bottom:calc(var(--edge-bottom) + var(--tab-row) + 24px)}
+  .top{min-height:48px}
+  .mob-nav{height:calc(var(--tab-row) + var(--edge-bottom));padding:0 14px var(--edge-bottom)}
+  .mob-nav button{height:var(--tab-row);align-content:center;padding:0}
+  .toast,.s-chal,.mob-hint{bottom:calc(var(--edge-bottom) + var(--tab-row) + 12px)}
+  .mob-sheet{padding-bottom:calc(var(--edge-bottom) + 16px)}
 }
