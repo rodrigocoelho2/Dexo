@@ -1118,7 +1118,7 @@ button.b2-fbadge:active{transform:translateY(.12em)}
 .dexb-gem.off b{color:hsl(calc(var(--h) + 5) calc(23% * var(--sat)) 44%)}
 .pf-wrap{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px}
 .pf-scrim{position:absolute;inset:0;background:hsl(calc(var(--h) + 2) calc(58% * var(--sat)) 4% / .62)}
-.pf-win{position:relative;width:min(1060px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px hsl(calc(var(--h) + 5) calc(41% * var(--sat)) 34%),0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
+.pf-win{position:relative;width:min(1060px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px hsl(calc(var(--h) + 5) calc(41% * var(--sat)) 34%),0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
 @keyframes pfin{from{opacity:0;transform:translateY(8px) scale(.99)}}
 .pf-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(90deg,hsl(calc(var(--h) + 0) calc(42% * var(--sat)) 94%),hsl(calc(var(--h) - 4) calc(33% * var(--sat)) 85%));color:hsl(calc(var(--h) + 4) calc(33% * var(--sat)) 20%)}
 .pf-h b{font-weight:400;font-size:1.1rem;letter-spacing:.04em}
@@ -1210,7 +1210,7 @@ button.b2-fbadge:active{transform:translateY(.12em)}
 .wm-wrap{position:fixed;inset:0;z-index:46;display:grid;place-items:center;padding:20px}
 .wm-wrap[hidden]{display:none}
 .wm-scrim{position:absolute;inset:0;background:hsl(calc(var(--h) + 2) calc(58% * var(--sat)) 4% / .62)}
-.wm-win{position:relative;width:min(1000px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px hsl(calc(var(--h) + 5) calc(41% * var(--sat)) 34%),0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
+.wm-win{position:relative;width:min(1000px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px hsl(calc(var(--h) + 5) calc(41% * var(--sat)) 34%),0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
 .wm-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(90deg,hsl(calc(var(--h) + 0) calc(42% * var(--sat)) 94%),hsl(calc(var(--h) - 4) calc(33% * var(--sat)) 85%));color:hsl(calc(var(--h) + 4) calc(33% * var(--sat)) 20%)}
 .wm-h b{font-weight:400;font-size:1.08rem;letter-spacing:.03em}
 .wm-h small{display:block;font-family:var(--tiny);font-size:.52rem;letter-spacing:.14em;color:hsl(calc(var(--h) + 1) calc(20% * var(--sat)) 44%);margin-top:2px}
@@ -1869,6 +1869,13 @@ button.b2-fbadge:active{transform:translateY(.12em)}
 /* iOS 26 gives an installed app a screen without the status bar's height while the page is shorter than the screen, and
    everything fixed to the bottom sits that much too high (WebKit 301108): the page is always as tall as the screen. */
 @media (display-mode: standalone) { html { min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); } }
+/* iOS 26 blurs whatever an installed app draws under the clock, and some 40px below it. It doesn't when the page starts below
+   the clock (status bar style "black") and a fixed strip at the very top says which colour goes behind it. The strip paints
+   nothing (its background is clipped to text it doesn't have). More than 10px high, or WebKit doesn't read its colour. */
+.edge-strip { display: none; }
+@media (display-mode: standalone) {
+  .edge-strip { display: block; position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 2147483647; pointer-events: none; background-color: var(--night); -webkit-background-clip: text; background-clip: text; }
+}
 @media (max-width:700px){
   body{padding-top:var(--edge-top);padding-bottom:calc(var(--edge-bottom) + var(--tab-row) + 24px)}
   .top{min-height:48px}

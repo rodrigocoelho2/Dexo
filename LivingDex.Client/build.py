@@ -69,7 +69,7 @@ head = ('<meta charset="utf-8">\n<meta name="viewport" content="width=device-wid
         '<meta name="theme-color" content="#0c1222">\n<title>HOME Living Dex</title>\n' + FAV_LINK + '\n'
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/manifest.json">\n'
         '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
-        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Living Dex">\n'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<meta name="apple-mobile-web-app-title" content="Living Dex">\n'
         + ''.join(f'<link rel="apple-touch-startup-image" media="(device-width: {w}px) and (device-height: {h}px) and (-webkit-device-pixel-ratio: {r}) and (orientation: portrait)" href="/splash/{w * r}x{h * r}.png">\n' for w, h, r in SPLASH)
         + '<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n'
         + '<link rel="stylesheet" href="/fonts/fonts.css">\n'

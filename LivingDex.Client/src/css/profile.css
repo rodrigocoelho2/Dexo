@@ -9,7 +9,7 @@
 .dexb-gem.off b{color:#56618a}
 .pf-wrap{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px}
 .pf-scrim{position:absolute;inset:0;background:rgba(4,7,15,.62)}
-.pf-win{position:relative;width:min(1060px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px #33427a,0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
+.pf-win{position:relative;width:min(1060px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px #33427a,0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
 @keyframes pfin{from{opacity:0;transform:translateY(8px) scale(.99)}}
 .pf-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(90deg,#e9edf6,#cdd6e6);color:#232b45}
 .pf-h b{font-weight:400;font-size:1.1rem;letter-spacing:.04em}

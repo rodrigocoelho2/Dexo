@@ -5,7 +5,7 @@
 .wm-wrap{position:fixed;inset:0;z-index:46;display:grid;place-items:center;padding:20px}
 .wm-wrap[hidden]{display:none}
 .wm-scrim{position:absolute;inset:0;background:rgba(4,7,15,.62)}
-.wm-win{position:relative;width:min(1000px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px #33427a,0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
+.wm-win{position:relative;width:min(1000px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;border-radius:14px;background:var(--panel);box-shadow:0 0 0 2px #33427a,0 40px 90px rgba(0,0,0,.65);outline:none;animation:pfin .18s ease-out}
 .wm-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(90deg,#e9edf6,#cdd6e6);color:#232b45}
 .wm-h b{font-weight:400;font-size:1.08rem;letter-spacing:.03em}
 .wm-h small{display:block;font-family:var(--tiny);font-size:.52rem;letter-spacing:.14em;color:#5a6788;margin-top:2px}
